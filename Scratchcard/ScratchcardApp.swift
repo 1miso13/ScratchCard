@@ -10,8 +10,10 @@ import SwiftUI
 @main
 struct ScratchcardApp: App {
     var body: some Scene {
+        let prepareScratchCodeUseCase = PrepareScratchCodeUseCase(repository: LocalScratchCardRepository())
+
         WindowGroup {
-            ContentView(viewModel: ScratchCardViewModel(repository: LocalScratchCardRepository()))
+            ContentView(viewModel: ScratchCardViewModel(prepareScratchCodeUseCase: prepareScratchCodeUseCase))
         }
     }
 }

@@ -86,5 +86,6 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView(viewModel: ScratchCardViewModel(repository: LocalScratchCardRepository()))
+    let prepareScratchCodeUseCase = PrepareScratchCodeUseCase(repository: LocalScratchCardRepository())
+    ContentView(viewModel: ScratchCardViewModel(prepareScratchCodeUseCase: prepareScratchCodeUseCase))
 }

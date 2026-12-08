@@ -13,7 +13,8 @@ final class ScratchCardViewModelTests: XCTestCase {
     @MainActor
     func test_prepareAndRevealScratchCode_keepsCardUnscratchedUntilRevealAndPreservesCode() async throws {
         let repository = StubRepository(code: UUID())
-        let viewModel = ScratchCardViewModel(repository: repository)
+        let useCase = PrepareScratchCodeUseCase(repository: repository)
+        let viewModel = ScratchCardViewModel(prepareScratchCodeUseCase: useCase)
 
         let preparedCode = await viewModel.prepareScratchCode()
         let code = try XCTUnwrap(preparedCode)
@@ -27,7 +28,8 @@ final class ScratchCardViewModelTests: XCTestCase {
 
     @MainActor
     func test_cancelScratchCodePreparation_returnsNilAndKeepsCardUnscratched() async {
-        let viewModel = ScratchCardViewModel(repository: LocalScratchCardRepository())
+        let useCase = PrepareScratchCodeUseCase(repository: LocalScratchCardRepository())
+        let viewModel = ScratchCardViewModel(prepareScratchCodeUseCase: useCase)
         let started = expectation(description: "Code preparation started")
         let task = Task {
             started.fulfill()
