@@ -35,7 +35,7 @@ struct ScratchCardArtwork<Footer: View>: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: ArtworkStyle.statusSpacing) {
-                    Text("Card Status")
+                    Text(Localization.localize(Localization.cardStatus))
                         .font(.subheadline)
                         .foregroundStyle(Color(.scratchCardForeground).opacity(ArtworkStyle.statusLabelOpacity))
 
@@ -70,11 +70,11 @@ struct ScratchCardArtwork<Footer: View>: View {
         .clipShape(RoundedRectangle(cornerRadius: ArtworkStyle.cornerRadius))
     }
 
-    private func statusTitle(for state: ScratchCardState) -> LocalizedStringKey {
+    private func statusTitle(for state: ScratchCardState) -> String {
         switch state {
-        case .unscratched: "Unscratched"
-        case .scratched: "Scratched"
-        case .activated: "Activated"
+        case .unscratched: Localization.localize(Localization.unscratched)
+        case .scratched: Localization.localize(Localization.scratched)
+        case .activated: Localization.localize(Localization.activated)
         }
     }
 }

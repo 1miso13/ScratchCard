@@ -28,7 +28,7 @@ struct ScratchView: View {
                     guard let preparedCode else { return }
                     viewModel.revealScratchCode(preparedCode)
                 } label: {
-                    Label("Scratch Card", systemImage: "sparkles")
+                    Label(Localization.localize(Localization.scratchCard), systemImage: "sparkles")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -40,7 +40,7 @@ struct ScratchView: View {
                 .padding(.bottom, ScratchCardLayout.screenPadding)
             }
         }
-        .navigationTitle("Scratch")
+        .navigationTitle(Localization.localize(Localization.scratch))
         .background(Color(uiColor: .systemGroupedBackground))
         .task {
             guard preparedCode == nil,

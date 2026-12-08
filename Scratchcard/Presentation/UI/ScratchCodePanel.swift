@@ -20,7 +20,7 @@ struct ScratchCodePanel: View {
                         codeContent(code)
                             .accessibilityHidden(true)
                     } else {
-                        ProgressView("Preparing Card…")
+                        ProgressView(Localization.localize(Localization.preparingCard))
                             .tint(Color(.scratchCardHighlight))
                     }
                 }
@@ -50,7 +50,7 @@ struct ScratchCodePanel: View {
 
     private func codeContent(_ code: UUID) -> some View {
         VStack {
-            Text("Card Code")
+            Text(Localization.localize(Localization.cardCode))
                 .font(.subheadline)
 
             Text(code.uuidString)

@@ -32,13 +32,13 @@ struct ContentView: View {
                     NavigationLink {
                         ScratchView(viewModel: viewModel)
                     } label: {
-                        actionLabel("Scratch Card", icon: "sparkles")
+                        actionLabel(Localization.localize(Localization.scratchCard), icon: "sparkles")
                     }
 
                     NavigationLink {
                         ActivationView(state: viewModel.state)
                     } label: {
-                        actionLabel("Activate Code", icon: "checkmark.shield")
+                        actionLabel(Localization.localize(Localization.activateCode), icon: "checkmark.shield")
                     }
                 }
                 .buttonStyle(.plain)
@@ -46,12 +46,12 @@ struct ContentView: View {
             .frame(maxWidth: ScratchCardLayout.maxContentWidth)
             .padding(ScratchCardLayout.screenPadding)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .navigationTitle("Scratch Card")
+            .navigationTitle(Localization.localize(Localization.scratchCard))
             .background(Color(uiColor: .systemGroupedBackground))
         }
     }
 
-    private func actionLabel(_ title: LocalizedStringKey, icon: String) -> some View {
+    private func actionLabel(_ title: String, icon: String) -> some View {
         HStack(spacing: ActionLayout.itemSpacing) {
             Image(systemName: icon)
                 .font(.body.weight(.semibold))

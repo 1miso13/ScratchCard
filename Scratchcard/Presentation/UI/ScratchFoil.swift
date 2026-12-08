@@ -47,18 +47,18 @@ struct ScratchFoil: View {
                         .contentShape(Rectangle())
                         .highPriorityGesture(scratchGesture(in: geometry.size))
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Scratch foil")
+                        .accessibilityLabel(Text(Localization.localize(Localization.scratchFoil)))
                         .accessibilityIdentifier("scratchFoil")
                     }
                 }
                 .clipShape(RoundedRectangle(cornerRadius: ScratchCodePanel.cornerRadius))
 
             HStack {
-                Text("Swipe to scratch")
+                Text(Localization.localize(Localization.swipeToScratch))
                 Spacer()
                 Text(coverage.fraction, format: .percent.precision(.fractionLength(0)).rounded(rule: .down))
                     .monospacedDigit()
-                    .accessibilityLabel("Area scratched")
+                    .accessibilityLabel(Text(Localization.localize(Localization.areaScratched)))
             }
             .font(.footnote.weight(.medium))
             .foregroundStyle(Color(.scratchCardForeground))

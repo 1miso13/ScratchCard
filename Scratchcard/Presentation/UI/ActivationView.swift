@@ -11,7 +11,7 @@ struct ActivationView: View {
             ScratchCardArtwork(state: state)
 
             Button {} label: {
-                Label("Activate Code", systemImage: "checkmark.shield")
+                Label(Localization.localize(Localization.activateCode), systemImage: "checkmark.shield")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
@@ -21,7 +21,7 @@ struct ActivationView: View {
         .frame(maxWidth: ScratchCardLayout.maxContentWidth)
         .padding(ScratchCardLayout.screenPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .navigationTitle("Activate")
+        .navigationTitle(Localization.localize(Localization.activate))
         .background(Color(uiColor: .systemGroupedBackground))
     }
 }
