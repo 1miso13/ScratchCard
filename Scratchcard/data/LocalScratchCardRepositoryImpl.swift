@@ -1,6 +1,6 @@
 import Foundation
 
-struct LocalScratchCardRepository: ScratchCardRepository {
+struct LocalScratchCardRepositoryImpl: ScratchCardRepository {
 
     private static let preparationDelay: Duration = .seconds(2)
 

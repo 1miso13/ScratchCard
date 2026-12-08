@@ -3,21 +3,29 @@ import SwiftUI
 struct ActivationView: View {
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    let state: ScratchCardState
+    let viewModel: ScratchCardViewModel
 
     var body: some View {
         let layout = ScratchCardLayout.summaryLayout(verticalSizeClass: verticalSizeClass)
 
         layout {
-            ScratchCardArtwork(state: state)
+            ScratchCardArtwork(state: viewModel.state)
 
-            Button {} label: {
-                Label(Localization.localize(Localization.activateCode), systemImage: "checkmark.shield")
-                    .frame(maxWidth: .infinity)
+            Button {
+                viewModel.activateScratchCard()
+            } label: {
+                Group {
+                    if viewModel.isActivating {
+                        ProgressView(Localization.localize(Localization.activatingCard))
+                    } else {
+                        Label(Localization.localize(Localization.activateCode), systemImage: "checkmark.shield")
+                    }
+                }
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
-            .disabled(true)
+            .disabled(!viewModel.canActivate)
         }
         .frame(maxWidth: ScratchCardLayout.maxContentWidth)
         .padding(ScratchCardLayout.screenPadding)

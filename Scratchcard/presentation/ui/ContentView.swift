@@ -37,7 +37,7 @@ struct ContentView: View {
                     }
 
                     NavigationLink {
-                        ActivationView(state: viewModel.state)
+                        ActivationView(viewModel: viewModel)
                     } label: {
                         actionLabel(Localization.localize(Localization.activateCode), icon: "checkmark.shield")
                     }
@@ -49,6 +49,11 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .navigationTitle(Localization.localize(Localization.scratchCard))
             .background(Color(uiColor: .systemGroupedBackground))
+        }
+        .alert(Localization.localize(Localization.activationFailed), isPresented: $viewModel.showsActivationError) {
+            Button(Localization.localize(Localization.confirm), role: .cancel) {}
+        } message: {
+            Text(Localization.localize(Localization.activationFailedMessage))
         }
     }
 
@@ -87,6 +92,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    let prepareScratchCodeUseCase = PrepareScratchCodeUseCase(repository: LocalScratchCardRepository())
-    ContentView(viewModel: ScratchCardViewModel(prepareScratchCodeUseCase: prepareScratchCodeUseCase))
+    ContentView(viewModel: ScratchcardApp.makeViewModel())
 }

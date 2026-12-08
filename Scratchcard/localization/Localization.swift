@@ -14,6 +14,10 @@ enum Localization {
     static let unscratched: String.LocalizationValue = "unscratched"
     static let scratched: String.LocalizationValue = "scratched"
     static let activated: String.LocalizationValue = "activated"
+    static let activatingCard: String.LocalizationValue = "activatingCard"
+    static let activationFailed: String.LocalizationValue = "activationFailed"
+    static let activationFailedMessage: String.LocalizationValue = "activationFailedMessage"
+    static let confirm: String.LocalizationValue = "confirm"
 
     static func localize(_ key: String.LocalizationValue) -> String {
         String(localized: key)
