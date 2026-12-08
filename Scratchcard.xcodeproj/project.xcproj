@@ -12,7 +12,7 @@
   },
   "files": [
     { "kind": "folder", "path": "Scratchcard", "target-membership": [ "Scratchcard" ] },
-    { "kind": "folder", "path": "ScratchcardTests", "target-membership": [ "ScratchcardTests" ] },
+    { "kind": "folder", "path": "ScratchcardUnitTests", "target-membership": [ "ScratchcardTests" ] },
     { "kind": "folder", "path": "ScratchcardUITests", "target-membership": [ "ScratchcardUITests" ] },
     {
       "kind": "group",
