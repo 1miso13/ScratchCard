@@ -8,15 +8,75 @@
 import SwiftUI
 
 struct ContentView: View {
+    private enum ActionLayout {
+        static let rowSpacing: CGFloat = 10
+        static let itemSpacing: CGFloat = 14
+        static let rowPadding: CGFloat = 14
+        static let rowCornerRadius: CGFloat = 18
+        static let iconSize: CGFloat = 40
+        static let iconCornerRadius: CGFloat = 12
+        static let iconBackgroundOpacity = 0.12
+    }
+
+    @State private var viewModel = ScratchCardViewModel()
 
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: ScratchCardLayout.sectionSpacing) {
+                    ScratchCardArtwork(state: viewModel.state)
+
+                    VStack(spacing: ActionLayout.rowSpacing) {
+                        NavigationLink {
+                            ScratchView(state: viewModel.state)
+                        } label: {
+                            actionLabel("Scratch Card", icon: "sparkles")
+                        }
+
+                        NavigationLink {
+                            ActivationView(state: viewModel.state)
+                        } label: {
+                            actionLabel("Activate Code", icon: "checkmark.shield")
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .frame(maxWidth: ScratchCardLayout.maxContentWidth)
+                .padding(ScratchCardLayout.screenPadding)
+                .frame(maxWidth: .infinity)
+            }
+            .navigationTitle("Scratch Card")
+            .background(Color(uiColor: .systemGroupedBackground))
         }
-        .padding()
+    }
+
+    private func actionLabel(_ title: LocalizedStringKey, icon: String) -> some View {
+        HStack(spacing: ActionLayout.itemSpacing) {
+            Image(systemName: icon)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+                .frame(width: ActionLayout.iconSize, height: ActionLayout.iconSize)
+                .background(
+                    Color.accentColor.opacity(ActionLayout.iconBackgroundOpacity),
+                    in: RoundedRectangle(cornerRadius: ActionLayout.iconCornerRadius)
+                )
+                .accessibilityHidden(true)
+
+            Text(title)
+                .font(.body.weight(.semibold))
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .padding(ActionLayout.rowPadding)
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: RoundedRectangle(cornerRadius: ActionLayout.rowCornerRadius)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: ActionLayout.rowCornerRadius))
     }
 }
 
