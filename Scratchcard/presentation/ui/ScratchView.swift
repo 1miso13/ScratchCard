@@ -82,6 +82,7 @@ struct ScratchView: View {
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
+        .tint(Color(.scratchCardGradientEnd))
         .controlSize(.large)
         .disabled(preparedCode == nil)
     }

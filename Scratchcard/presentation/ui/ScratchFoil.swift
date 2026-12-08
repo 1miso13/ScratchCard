@@ -2,10 +2,14 @@ import SwiftUI
 
 struct ScratchFoil: View {
     private enum Style {
-        static let brushRadius: CGFloat = 24
-        static let hintPadding: CGFloat = 16
+        static let brushRadius: CGFloat = 12
+        static let hintPadding: CGFloat = 12
         static let hintMinimumScale = 0.18
         static let hintLineLimit = 3
+    }
+
+    private enum CanvasSymbol: Hashable {
+        case hint
     }
 
     let code: UUID
@@ -52,15 +56,16 @@ struct ScratchFoil: View {
                                 endPoint: CGPoint(x: size.width, y: size.height)
                             )
                         )
+                        if let hint = layer.resolveSymbol(id: CanvasSymbol.hint) {
+                            layer.draw(hint, at: CGPoint(x: size.width / 2, y: size.height / 2))
+                        }
                         layer.blendMode = .destinationOut
                         layer.fill(
                             erasedArea.applying(CGAffineTransform(scaleX: size.width, y: size.height)),
                             with: .color(.white)
                         )
                     }
-                }
-
-                if coverage.fraction == 0 {
+                } symbols: {
                     Text(Localization.localize(Localization.swipeToScratch))
                         .font(.title2.weight(.semibold))
                         .multilineTextAlignment(.center)
@@ -68,6 +73,8 @@ struct ScratchFoil: View {
                         .minimumScaleFactor(Style.hintMinimumScale)
                         .foregroundStyle(Color(.scratchCardGradientStart))
                         .padding(Style.hintPadding)
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .tag(CanvasSymbol.hint)
                 }
             }
             .contentShape(Rectangle())
