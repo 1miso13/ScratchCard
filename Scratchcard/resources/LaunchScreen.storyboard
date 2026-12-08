@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23092" targetRuntime="iOS.CocoaTouch" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="lnc-VC-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="lnc-SC-001">
+            <objects>
+                <viewController id="lnc-VC-001" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="lnc-VW-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" alpha="0.20" image="circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="lnc-IM-001">
+                                <rect key="frame" x="121.5" y="351" width="150" height="150"/>
+                                <color key="tintColor" name="ScratchCardHighlight"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="150" id="lnc-CT-001"/>
+                                    <constraint firstAttribute="height" constant="150" id="lnc-CT-002"/>
+                                </constraints>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="ticket.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="lnc-IM-002">
+                                <rect key="frame" x="153.5" y="394" width="86" height="64"/>
+                                <color key="tintColor" name="ScratchCardHighlight"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="86" id="lnc-CT-003"/>
+                                    <constraint firstAttribute="height" constant="64" id="lnc-CT-004"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="lnc-SA-001"/>
+                        <color key="backgroundColor" name="ScratchCardGradientStart"/>
+                        <constraints>
+                            <constraint firstItem="lnc-IM-001" firstAttribute="centerX" secondItem="lnc-SA-001" secondAttribute="centerX" id="lnc-CT-005"/>
+                            <constraint firstItem="lnc-IM-001" firstAttribute="centerY" secondItem="lnc-SA-001" secondAttribute="centerY" id="lnc-CT-006"/>
+                            <constraint firstItem="lnc-IM-002" firstAttribute="centerX" secondItem="lnc-IM-001" secondAttribute="centerX" id="lnc-CT-007"/>
+                            <constraint firstItem="lnc-IM-002" firstAttribute="centerY" secondItem="lnc-IM-001" secondAttribute="centerY" id="lnc-CT-008"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="lnc-FR-001" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="circle" catalog="system" width="128" height="123"/>
+        <image name="ticket.fill" catalog="system" width="128" height="90"/>
+        <namedColor name="ScratchCardGradientStart">
+            <color red="0.05" green="0.12" blue="0.29" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="ScratchCardHighlight">
+            <color red="0.72" green="0.89" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>
