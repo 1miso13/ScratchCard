@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ScratchCodePanel: View {
+
     private enum Style {
         static let padding: CGFloat = 18
     }

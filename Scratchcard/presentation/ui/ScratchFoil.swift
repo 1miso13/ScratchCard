@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ScratchFoil: View {
+
     private enum Style {
         static let brushRadius: CGFloat = 12
         static let hintPadding: CGFloat = 12
@@ -47,24 +48,7 @@ struct ScratchFoil: View {
         GeometryReader { geometry in
             ZStack {
                 Canvas { context, size in
-                    context.drawLayer { layer in
-                        layer.fill(
-                            Path(CGRect(origin: .zero, size: size)),
-                            with: .linearGradient(
-                                Gradient(colors: [Color(.scratchFoilLight), Color(.scratchFoilDark)]),
-                                startPoint: .zero,
-                                endPoint: CGPoint(x: size.width, y: size.height)
-                            )
-                        )
-                        if let hint = layer.resolveSymbol(id: CanvasSymbol.hint) {
-                            layer.draw(hint, at: CGPoint(x: size.width / 2, y: size.height / 2))
-                        }
-                        layer.blendMode = .destinationOut
-                        layer.fill(
-                            erasedArea.applying(CGAffineTransform(scaleX: size.width, y: size.height)),
-                            with: .color(.white)
-                        )
-                    }
+                    drawFoil(in: context, size: size)
                 } symbols: {
                     Text(Localization.localize(Localization.swipeToScratch))
                         .font(.title2.weight(.semibold))
@@ -82,6 +66,27 @@ struct ScratchFoil: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(Localization.localize(Localization.scratchFoil)))
             .accessibilityIdentifier("scratchFoil")
+        }
+    }
+
+    private func drawFoil(in context: GraphicsContext, size: CGSize) {
+        context.drawLayer { layer in
+            layer.fill(
+                Path(CGRect(origin: .zero, size: size)),
+                with: .linearGradient(
+                    Gradient(colors: [Color(.scratchFoilLight), Color(.scratchFoilDark)]),
+                    startPoint: .zero,
+                    endPoint: CGPoint(x: size.width, y: size.height)
+                )
+            )
+            if let hint = layer.resolveSymbol(id: CanvasSymbol.hint) {
+                layer.draw(hint, at: CGPoint(x: size.width / 2, y: size.height / 2))
+            }
+            layer.blendMode = .destinationOut
+            layer.fill(
+                erasedArea.applying(CGAffineTransform(scaleX: size.width, y: size.height)),
+                with: .color(.white)
+            )
         }
     }
 

@@ -1,0 +1,78 @@
+included:
+  - Scratchcard
+  - ScratchcardUnitTests
+  - ScratchcardUITests
+
+opt_in_rules:
+  - closure_body_length
+  - closure_end_indentation
+  - closure_spacing
+  - collection_alignment
+  - contains_over_filter_count
+  - contains_over_filter_is_empty
+  - contains_over_first_not_nil
+  - contains_over_range_nil_comparison
+  - convenience_type
+  - empty_count
+  - empty_xctest_method
+  - explicit_init
+  - file_name
+  - file_name_no_space
+  - file_types_order
+  - first_where
+  - implicit_return
+  - indentation_width
+  - let_var_whitespace
+  - multiline_arguments
+  - multiline_arguments_brackets
+  - multiline_literal_brackets
+  - multiline_parameters
+  - multiline_parameters_brackets
+  - operator_usage_whitespace
+  - prefer_asset_symbols
+  - private_swiftui_state
+  - switch_case_on_newline
+  - test_case_accessibility
+  - type_contents_order
+  - unhandled_throwing_task
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+  - xct_specific_matcher
+
+line_length:
+  warning: 140
+
+switch_case_alignment:
+  indented_cases: true
+
+nesting:
+  type_level: 3
+
+identifier_name:
+  excluded:
+    - id
+    - x
+    - y
+    - dx
+    - dy
+  min_length:
+    warning: 3
+    error: 2
+  max_length:
+    warning: 60
+    error: 100
+
+type_name:
+  min_length:
+    warning: 3
+    error: 0
+  max_length:
+    warning: 60
+    error: 1000
+
+custom_rules:
+  blank_line_after_type_opening:
+    name: Blank line after type opening
+    regex: '(?m)^\h*(?:(?:private|fileprivate|internal|public|open|final|nonisolated)\h+)*(?:class|struct|extension)\h+[^\r\n{]*\{(?=\h*\R\h*[^\s}])'
+    message: Leave a blank line before the first member of a class, struct, or extension.
+    severity: warning

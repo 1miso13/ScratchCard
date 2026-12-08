@@ -1,6 +1,7 @@
 import CoreGraphics
 
 struct ScratchCoverage {
+
     private static let columns = 96
     private static let rows = 64
     private static let completionThreshold = 0.80

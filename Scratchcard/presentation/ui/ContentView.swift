@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
+
     private enum ActionLayout {
         static let rowSpacing: CGFloat = 10
         static let itemSpacing: CGFloat = 14
@@ -20,10 +21,6 @@ struct ContentView: View {
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var viewModel: ScratchCardViewModel
-
-    init(viewModel: ScratchCardViewModel) {
-        _viewModel = State(initialValue: viewModel)
-    }
 
     var body: some View {
         let layout = ScratchCardLayout.summaryLayout(verticalSizeClass: verticalSizeClass)
@@ -53,6 +50,10 @@ struct ContentView: View {
             .navigationTitle(Localization.localize(Localization.scratchCard))
             .background(Color(uiColor: .systemGroupedBackground))
         }
+    }
+
+    init(viewModel: ScratchCardViewModel) {
+        _viewModel = State(initialValue: viewModel)
     }
 
     private func actionLabel(_ title: String, icon: String) -> some View {

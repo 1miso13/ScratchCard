@@ -2,6 +2,7 @@ import XCTest
 @testable import Scratchcard
 
 final class ScratchCoverageTests: XCTestCase {
+
     @MainActor
     func test_scratch_countsNewAreaOnlyAndCompletesAtThreshold() {
         let size = CGSize(width: 240, height: 120)

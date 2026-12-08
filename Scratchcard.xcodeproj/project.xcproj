@@ -31,6 +31,28 @@
       "product": "Products/Scratchcard.app",
       "product-type": "application",
       "build-phases": [
+        {
+          "kind": "script",
+          "name": "SwiftLint",
+          "input-paths": [
+            "$(SRCROOT)/.swiftlint.yml",
+            "$(SRCROOT)/Scratchcard",
+            "$(SRCROOT)/ScratchcardUnitTests",
+            "$(SRCROOT)/ScratchcardUITests",
+          ],
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": [
+            "export PATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin\"",
+            "cd \"$SRCROOT\" || exit 1",
+            "if command -v swiftlint >/dev/null 2>&1; then",
+            "  swiftlint lint --config .swiftlint.yml --strict --no-cache",
+            "else",
+            "  echo \"warning: SwiftLint is not installed. Install it with brew install swiftlint.\"",
+            "fi",
+            "",
+          ],
+        },
         "compile-sources",
         "frameworks",
         "resources",

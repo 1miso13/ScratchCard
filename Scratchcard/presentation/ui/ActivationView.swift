@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ActivationView: View {
+
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     let state: ScratchCardState
 

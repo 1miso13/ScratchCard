@@ -4,6 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class ScratchCardViewModel {
+
     private let prepareScratchCodeUseCase: PrepareScratchCodeUseCase
 
     private(set) var state: ScratchCardState = .unscratched

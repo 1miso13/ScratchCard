@@ -1,6 +1,7 @@
 import Foundation
 
 final class PrepareScratchCodeUseCase {
+
     private let repository: any ScratchCardRepository
 
     init(repository: any ScratchCardRepository) {

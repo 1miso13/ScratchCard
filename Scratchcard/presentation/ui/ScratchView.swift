@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct ScratchView: View {
+
     private static let revealDuration = 0.35
 
     let viewModel: ScratchCardViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var preparedCode: UUID?
+
     #if DEBUG
     @State private var scratchProgress = 0.0
     #endif
@@ -53,9 +55,11 @@ struct ScratchView: View {
         .navigationBarTitleDisplayMode(.inline)
         .background(Color(uiColor: .systemGroupedBackground))
         .task {
-            guard preparedCode == nil,
-                  let code = await viewModel.prepareScratchCode(),
-                  !Task.isCancelled else { return }
+            guard
+                preparedCode == nil,
+                let code = await viewModel.prepareScratchCode(),
+                !Task.isCancelled
+            else { return }
             preparedCode = code
         }
     }
@@ -66,10 +70,10 @@ struct ScratchView: View {
 
     private var displayedCode: UUID? {
         switch viewModel.state {
-        case .unscratched:
-            preparedCode
-        case .scratched(let code), .activated(let code):
-            code
+            case .unscratched:
+                preparedCode
+            case .scratched(let code), .activated(let code):
+                code
         }
     }
 

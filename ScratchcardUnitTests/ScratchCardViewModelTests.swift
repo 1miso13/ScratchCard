@@ -2,7 +2,9 @@ import XCTest
 @testable import Scratchcard
 
 final class ScratchCardViewModelTests: XCTestCase {
+
     private struct StubRepository: ScratchCardRepository {
+
         let code: UUID
 
         func generateCode() async throws -> UUID {

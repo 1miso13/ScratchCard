@@ -14,17 +14,9 @@ private enum ArtworkStyle {
 }
 
 struct ScratchCardArtwork<Footer: View>: View {
+
     private let state: ScratchCardState?
     private let footer: () -> Footer
-
-    init(state: ScratchCardState? = nil, @ViewBuilder footer: @escaping () -> Footer) {
-        self.state = state
-        self.footer = footer
-    }
-
-    init(state: ScratchCardState) where Footer == EmptyView {
-        self.init(state: state) { EmptyView() }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: ArtworkStyle.contentSpacing) {
@@ -70,11 +62,23 @@ struct ScratchCardArtwork<Footer: View>: View {
         .clipShape(RoundedRectangle(cornerRadius: ArtworkStyle.cornerRadius))
     }
 
+    init(state: ScratchCardState? = nil, @ViewBuilder footer: @escaping () -> Footer) {
+        self.state = state
+        self.footer = footer
+    }
+
+    init(state: ScratchCardState) where Footer == EmptyView {
+        self.init(state: state) { EmptyView() }
+    }
+
     private func statusTitle(for state: ScratchCardState) -> String {
         switch state {
-        case .unscratched: Localization.localize(Localization.unscratched)
-        case .scratched: Localization.localize(Localization.scratched)
-        case .activated: Localization.localize(Localization.activated)
+            case .unscratched:
+                Localization.localize(Localization.unscratched)
+            case .scratched:
+                Localization.localize(Localization.scratched)
+            case .activated:
+                Localization.localize(Localization.activated)
         }
     }
 }
