@@ -18,33 +18,34 @@ struct ContentView: View {
         static let iconBackgroundOpacity = 0.12
     }
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var viewModel = ScratchCardViewModel()
 
     var body: some View {
+        let layout = ScratchCardLayout.summaryLayout(verticalSizeClass: verticalSizeClass)
+
         NavigationStack {
-            ScrollView {
-                VStack(spacing: ScratchCardLayout.sectionSpacing) {
-                    ScratchCardArtwork(state: viewModel.state)
+            layout {
+                ScratchCardArtwork(state: viewModel.state)
 
-                    VStack(spacing: ActionLayout.rowSpacing) {
-                        NavigationLink {
-                            ScratchView(state: viewModel.state)
-                        } label: {
-                            actionLabel("Scratch Card", icon: "sparkles")
-                        }
-
-                        NavigationLink {
-                            ActivationView(state: viewModel.state)
-                        } label: {
-                            actionLabel("Activate Code", icon: "checkmark.shield")
-                        }
+                VStack(spacing: ActionLayout.rowSpacing) {
+                    NavigationLink {
+                        ScratchView(viewModel: viewModel)
+                    } label: {
+                        actionLabel("Scratch Card", icon: "sparkles")
                     }
-                    .buttonStyle(.plain)
+
+                    NavigationLink {
+                        ActivationView(state: viewModel.state)
+                    } label: {
+                        actionLabel("Activate Code", icon: "checkmark.shield")
+                    }
                 }
-                .frame(maxWidth: ScratchCardLayout.maxContentWidth)
-                .padding(ScratchCardLayout.screenPadding)
-                .frame(maxWidth: .infinity)
+                .buttonStyle(.plain)
             }
+            .frame(maxWidth: ScratchCardLayout.maxContentWidth)
+            .padding(ScratchCardLayout.screenPadding)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .navigationTitle("Scratch Card")
             .background(Color(uiColor: .systemGroupedBackground))
         }

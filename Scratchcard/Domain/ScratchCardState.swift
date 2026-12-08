@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum ScratchCardState {
+enum ScratchCardState: Equatable {
 
     case unscratched
     case scratched(code: UUID)
