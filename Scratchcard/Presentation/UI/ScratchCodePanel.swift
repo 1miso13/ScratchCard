@@ -11,9 +11,17 @@ struct ScratchCodePanel: View {
     var isConcealed = false
 
     var body: some View {
-        Group {
+        GeometryReader { geometry in
             if let code, !isConcealed {
-                revealedPanel(code)
+                ScrollView {
+                    codeContent(code)
+                        .textSelection(.enabled)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(Style.padding)
+                        .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .accessibilityIdentifier("scratchCodeScroll")
             } else {
                 Group {
                     if let code {
@@ -26,26 +34,11 @@ struct ScratchCodePanel: View {
                 }
                 .padding(Style.padding)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .aspectRatio(1, contentMode: .fit)
             }
         }
         .foregroundStyle(Color(.scratchCardForeground))
+        .aspectRatio(1, contentMode: .fit)
         .background(Color(.scratchCardGradientStart), in: RoundedRectangle(cornerRadius: Self.cornerRadius))
-    }
-
-    private func revealedPanel(_ code: UUID) -> some View {
-        let content = codeContent(code)
-            .textSelection(.enabled)
-            .padding(Style.padding)
-            .frame(maxWidth: .infinity)
-
-        return ViewThatFits(in: .vertical) {
-            content.fixedSize(horizontal: false, vertical: true)
-
-            ScrollView {
-                content
-            }
-        }
     }
 
     private func codeContent(_ code: UUID) -> some View {

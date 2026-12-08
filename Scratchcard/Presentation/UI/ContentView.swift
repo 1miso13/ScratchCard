@@ -19,7 +19,11 @@ struct ContentView: View {
     }
 
     @Environment(\.verticalSizeClass) private var verticalSizeClass
-    @State private var viewModel = ScratchCardViewModel()
+    @State private var viewModel: ScratchCardViewModel
+
+    init(viewModel: ScratchCardViewModel) {
+        _viewModel = State(initialValue: viewModel)
+    }
 
     var body: some View {
         let layout = ScratchCardLayout.summaryLayout(verticalSizeClass: verticalSizeClass)
@@ -82,5 +86,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(viewModel: ScratchCardViewModel(repository: LocalScratchCardRepository()))
 }

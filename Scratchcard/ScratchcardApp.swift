@@ -11,7 +11,7 @@ import SwiftUI
 struct ScratchcardApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(viewModel: ScratchCardViewModel(repository: LocalScratchCardRepository()))
         }
     }
 }

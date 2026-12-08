@@ -20,11 +20,13 @@ final class ScratchCoverageTests: XCTestCase {
         XCTAssertEqual(coverage.fraction, firstPass)
 
         scratchAcross(y: 60)
-        XCTAssertLessThan(coverage.fraction, 0.90)
+        scratchAcross(y: 72)
+        XCTAssertLessThan(coverage.fraction, 0.80)
         XCTAssertFalse(coverage.isComplete)
 
-        scratchAcross(y: 96)
-        XCTAssertGreaterThanOrEqual(coverage.fraction, 0.90)
+        scratchAcross(y: 78)
+        XCTAssertGreaterThanOrEqual(coverage.fraction, 0.80)
+        XCTAssertLessThan(coverage.fraction, 0.90)
         XCTAssertTrue(coverage.isComplete)
     }
 }
