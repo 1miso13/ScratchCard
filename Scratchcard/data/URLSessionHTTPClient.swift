@@ -8,6 +8,7 @@ struct URLSessionHTTPClient: HTTPClient {
         self.session = session
     }
 
+    @concurrent
     func get(_ url: URL) async throws -> Data {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
