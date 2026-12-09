@@ -4,14 +4,11 @@ A SwiftUI app for revealing a scratch card code and activating the card.
 
 ## Screenshots
 
-| | | |
+| Overview | Unscratched card | Scratching in progress |
 | :---: | :---: | :---: |
-| ![Home screen showing an unscratched card](./docs/screenshots/01-overview.png) | ![Scratch screen with intact foil at 0%](./docs/screenshots/02-unscratched-card.png) | ![Foil partially cleared at 43%](./docs/screenshots/03-scratching-in-progress.png) |
-| ![Card code visible after scratching](./docs/screenshots/04-revealed-code.png) | ![Scratched card with the Activate Code button enabled](./docs/screenshots/05-ready-to-activate.png) | ![Activated card with the Activate Code button disabled](./docs/screenshots/06-activated-card.png) |
-
-**Top row, left to right** — Overview, unscratched card (0%), scratching in progress (43%).
-
-**Bottom row, left to right** — Revealed code, card ready to activate, activated card.
+| <img src="./docs/screenshots/01-overview.png" width="210" alt="Home screen showing an unscratched card"> | <img src="./docs/screenshots/02-unscratched-card.png" width="210" alt="Scratch screen with intact foil at 0%"> | <img src="./docs/screenshots/03-scratching-in-progress.png" width="210" alt="Foil partially cleared at 43%"> |
+| **Revealed code** | **Ready to activate** | **Activated card** |
+| <img src="./docs/screenshots/04-revealed-code.png" width="210" alt="Card code visible after scratching"> | <img src="./docs/screenshots/05-ready-to-activate.png" width="210" alt="Scratched card with the Activate Code button enabled"> | <img src="./docs/screenshots/06-activated-card.png" width="210" alt="Activated card with the Activate Code button disabled"> |
 
 ## Run locally
 
