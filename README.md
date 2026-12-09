@@ -8,6 +8,8 @@ Open `Scratchcard.xcodeproj` in Xcode 27 or later, select the `Scratchcard` sche
 
 ## Scratch and activation
 
+I wasn't sure whether the two-second delay in the assignment was meant for generating the UUID or for revealing the code. I applied a two-second delay to both UUID preparation and the button-driven reveal.
+
 Opening the scratch screen starts a two-second UUID preparation so the code can sit beneath the foil before the first swipe.
 
 The finger-scratching interaction is inspired by the O2 app. Lift your finger after clearing at least 80% of the foil to reveal the full code. Alternatively, tap **Scratch Card** once the code is ready. The button shows a loading indicator for two seconds before revealing the card.
