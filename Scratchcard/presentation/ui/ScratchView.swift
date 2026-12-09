@@ -7,6 +7,7 @@ struct ScratchView: View {
 
     let viewModel: ScratchCardViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var preparedCode: UUID?
     @State private var isRevealingWithButton = false
 
@@ -15,46 +16,44 @@ struct ScratchView: View {
     #endif
 
     var body: some View {
-        VStack(spacing: ScratchCardLayout.sectionSpacing) {
-            ScratchCardArtwork {
-                if let displayedCode {
-                    ScratchFoil(code: displayedCode, isRevealed: isRevealed, onProgress: updateScratchProgress) {
-                        guard !isRevealingWithButton else { return }
-                        reveal(displayedCode)
+        let layout = ScratchCardLayout.summaryLayout(verticalSizeClass: verticalSizeClass)
+
+        layout {
+            VStack(spacing: 8) {
+                ScratchCardArtwork {
+                    if let displayedCode {
+                        ScratchFoil(code: displayedCode, isRevealed: isRevealed, onProgress: updateScratchProgress) {
+                            guard !isRevealingWithButton else { return }
+                            reveal(displayedCode)
+                        }
+                        .allowsHitTesting(!isRevealingWithButton)
+                    } else {
+                        ScratchCodePanel(code: nil)
                     }
-                    .allowsHitTesting(!isRevealingWithButton)
-                } else {
-                    ScratchCodePanel(code: nil)
                 }
+
+                #if DEBUG
+                Text(scratchProgress, format: .percent.precision(.fractionLength(0)).rounded(rule: .down))
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .opacity(preparedCode != nil && !isRevealed ? 1 : 0)
+                    .accessibilityLabel(Text(Localization.localize(Localization.areaScratched)))
+                    .accessibilityHidden(preparedCode == nil || isRevealed)
+                #endif
             }
 
-            #if DEBUG
-            Text(scratchProgress, format: .percent.precision(.fractionLength(0)).rounded(rule: .down))
-                .font(.footnote.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .opacity(preparedCode != nil && !isRevealed ? 1 : 0)
-                .accessibilityLabel(Text(Localization.localize(Localization.areaScratched)))
-                .accessibilityHidden(preparedCode == nil || isRevealed)
-            #endif
+            if isRevealed {
+                scratchButton.hidden()
+            } else {
+                scratchButton
+                    .accessibilityIdentifier("scratchAction")
+                    .transition(.opacity)
+            }
         }
         .frame(maxWidth: ScratchCardLayout.maxContentWidth)
         .padding(ScratchCardLayout.screenPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            Group {
-                if isRevealed {
-                    scratchButton.hidden()
-                } else {
-                    scratchButton
-                        .accessibilityIdentifier("scratchAction")
-                        .transition(.opacity)
-                }
-            }
-            .frame(maxWidth: ScratchCardLayout.maxContentWidth)
-            .padding(.horizontal, ScratchCardLayout.screenPadding)
-            .padding(.bottom, ScratchCardLayout.screenPadding)
-        }
         .navigationTitle(Localization.localize(Localization.scratch))
         .navigationBarTitleDisplayMode(.inline)
         .background(Color(uiColor: .systemGroupedBackground))
