@@ -56,6 +56,17 @@
         }
       }
     },
+    "revealingCard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revealing Card…"
+          }
+        }
+      }
+    },
     "cardCode": {
       "extractionState": "manual",
       "localizations": {

@@ -6,6 +6,7 @@ enum Localization {
     static let scratch: String.LocalizationValue = "scratch"
     static let activate: String.LocalizationValue = "activate"
     static let preparingCard: String.LocalizationValue = "preparingCard"
+    static let revealingCard: String.LocalizationValue = "revealingCard"
     static let cardCode: String.LocalizationValue = "cardCode"
     static let scratchFoil: String.LocalizationValue = "scratchFoil"
     static let swipeToScratch: String.LocalizationValue = "swipeToScratch"

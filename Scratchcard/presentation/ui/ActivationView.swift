@@ -14,16 +14,20 @@ struct ActivationView: View {
             Button {
                 viewModel.activateScratchCard()
             } label: {
-                Group {
-                    if viewModel.isActivating {
-                        ProgressView(Localization.localize(Localization.activatingCard))
-                    } else {
-                        Label(Localization.localize(Localization.activateCode), systemImage: "checkmark.shield")
+                Label(Localization.localize(Localization.activateCode), systemImage: "checkmark.shield")
+                    .frame(maxWidth: .infinity)
+                    .opacity(viewModel.isActivating ? 0 : 1)
+                    .accessibilityHidden(viewModel.isActivating)
+                    .overlay {
+                        if viewModel.isActivating {
+                            ProgressView()
+                                .controlSize(.small)
+                                .accessibilityLabel(Text(Localization.localize(Localization.activatingCard)))
+                        }
                     }
-                }
-                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .tint(Color(.scratchCardGradientEnd))
             .controlSize(.large)
             .disabled(!viewModel.canActivate)
         }

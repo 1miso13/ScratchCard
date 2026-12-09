@@ -3,10 +3,12 @@ import SwiftUI
 struct ScratchView: View {
 
     private static let revealDuration = 0.35
+    private static let buttonRevealDelay: Duration = .seconds(2)
 
     let viewModel: ScratchCardViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var preparedCode: UUID?
+    @State private var isRevealingWithButton = false
 
     #if DEBUG
     @State private var scratchProgress = 0.0
@@ -17,8 +19,10 @@ struct ScratchView: View {
             ScratchCardArtwork {
                 if let displayedCode {
                     ScratchFoil(code: displayedCode, isRevealed: isRevealed, onProgress: updateScratchProgress) {
+                        guard !isRevealingWithButton else { return }
                         reveal(displayedCode)
                     }
+                    .allowsHitTesting(!isRevealingWithButton)
                 } else {
                     ScratchCodePanel(code: nil)
                 }
@@ -62,6 +66,18 @@ struct ScratchView: View {
             else { return }
             preparedCode = code
         }
+        .task(id: isRevealingWithButton) {
+            guard isRevealingWithButton, let preparedCode else { return }
+            defer { isRevealingWithButton = false }
+
+            do {
+                try await Task.sleep(for: Self.buttonRevealDelay)
+                try Task.checkCancellation()
+                reveal(preparedCode)
+            } catch {
+                return
+            }
+        }
     }
 
     private var isRevealed: Bool {
@@ -79,16 +95,24 @@ struct ScratchView: View {
 
     private var scratchButton: some View {
         Button {
-            guard let preparedCode else { return }
-            reveal(preparedCode)
+            isRevealingWithButton = true
         } label: {
             Label(Localization.localize(Localization.scratchCard), systemImage: "sparkles")
                 .frame(maxWidth: .infinity)
+                .opacity(isRevealingWithButton ? 0 : 1)
+                .accessibilityHidden(isRevealingWithButton)
+                .overlay {
+                    if isRevealingWithButton {
+                        ProgressView()
+                            .controlSize(.small)
+                            .accessibilityLabel(Text(Localization.localize(Localization.revealingCard)))
+                    }
+                }
         }
         .buttonStyle(.borderedProminent)
         .tint(Color(.scratchCardGradientEnd))
         .controlSize(.large)
-        .disabled(preparedCode == nil)
+        .disabled(preparedCode == nil || isRevealingWithButton)
     }
 
     private func reveal(_ code: UUID) {
