@@ -4,12 +4,9 @@ A SwiftUI app for revealing a scratch card code and activating the card.
 
 ## Screenshots
 
-| Overview | Unscratched card | Scratching in progress |
-| --- | --- | --- |
+| | | |
+| :---: | :---: | :---: |
 | ![Home screen showing an unscratched card](./docs/screenshots/01-overview.png) | ![Scratch screen with intact foil at 0%](./docs/screenshots/02-unscratched-card.png) | ![Foil partially cleared at 43%](./docs/screenshots/03-scratching-in-progress.png) |
-
-| Revealed code | Ready to activate | Activated card |
-| --- | --- | --- |
 | ![Card code visible after scratching](./docs/screenshots/04-revealed-code.png) | ![Scratched card with the Activate Code button enabled](./docs/screenshots/05-ready-to-activate.png) | ![Activated card with the Activate Code button disabled](./docs/screenshots/06-activated-card.png) |
 
 ## Run locally
